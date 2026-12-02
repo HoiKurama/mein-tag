@@ -84,3 +84,24 @@ export const IconLoeschen = () => (
     <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
   </Svg>
 )
+export const IconSchloss = () => (
+  <Svg width="13" height="13" strokeWidth="2.4">
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </Svg>
+)
+export const IconHaken = () => (
+  <Svg width="20" height="20" strokeWidth="2.6">
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Svg>
+)
+export const IconPlay = () => (
+  <Svg>
+    <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none" />
+  </Svg>
+)
+export const IconPause = () => (
+  <Svg>
+    <path d="M8 5v14M16 5v14" strokeWidth="3" />
+  </Svg>
+)

@@ -70,6 +70,9 @@ export interface Termin {
   fest: boolean
   belastung?: Belastung
   notiz?: string
+  ausfall?: string[] // Daten, an denen ein wöchentlicher Termin nicht stattfindet
+  serieId?: string // Einzeltermin, der aus einem wöchentlichen Termin verschoben wurde
+  klausurId?: string // Lernblock aus dem Lernplan-Generator
 }
 
 // --- ab Phase 2 ---
@@ -86,7 +89,9 @@ export interface Klausur {
   id: string
   kursId: string
   datum: string
+  stundeNr?: number
   themen: string[]
+  notiz?: string
 }
 
 export interface SchlafLog {

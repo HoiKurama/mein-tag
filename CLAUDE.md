@@ -32,8 +32,10 @@ Konsole ohne Fehler. Vorschau-Konfiguration `mein-tag` und `mein-tag-build` in `
 ## Phasen
 1. ✅ Grundgerüst, Navigation, Datenmodell, Ersteinrichtung, Stundenplan (A/B, Vertretung), Heute mit
    Zeitleiste, Termine, Backup, PWA/Offline, GitHub Pages.
-2. Planer Tag/Woche mit Drag & Drop, Tagesvorlagen, Konflikte; Hausaufgaben; Klausuren mit Lernplan-Generator;
-   Schlafrechner-Seite mit Log; Dehnroutinen mit Timer und Streak; Kompaktkarten und Abendroutine auf Heute.
+2. ✅ Planer Tag/Woche (eigenes Ziehen per Pointer-Events statt dnd-kit, Pfeiltasten am PC), Tagesvorlagen,
+   Konflikte; Hausaufgaben; Klausuren mit Lernplan-Generator; Schlafseite mit Log; Dehnroutinen mit Timer und
+   Serie; Kompaktkarten und Abendroutine auf Heute. Wöchentliche Termine: einzelne Tage über `ausfall`,
+   „nur diesmal verschoben“ als Einzeltermin mit `serieId`.
 3. Training komplett (Gym-Workout-Modus, Verlauf, Spiele, Saisonbilanz, Packlisten), Abi-Notenrechner nach
    APO-GOSt (Regeln in `src/config/abi-regeln.ts`), Vorschlags-Engine, ICS-Export/-Import.
 4. Optional: Kalender-Abo, Push-Erinnerungen, Sync zwischen Geräten (braucht kleinen Server).

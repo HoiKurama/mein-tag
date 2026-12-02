@@ -67,5 +67,6 @@ src/ui/        gemeinsame Bausteine (Knöpfe, Blätter, Navigation, Symbole)
 ```
 
 ## Stand
-Phase 1 von 4: Grundgerüst, Ersteinrichtung, Stundenplan mit A/B-Wochen und Vertretungen, Heute-Ansicht mit
-Zeitleiste und Schlafrechnung, Termine, Backup, PWA. Plan für die weiteren Phasen steht in `CLAUDE.md`.
+Phase 2 von 4: Grundgerüst, Ersteinrichtung, Stundenplan mit A/B-Wochen und Vertretungen, Heute-Ansicht mit
+Zeitleiste, Kompaktkarten und Abendroutine, Planer (Tag/Woche, Verschieben, Vorlagen, Überschneidungen),
+Hausaufgaben, Klausuren mit Lernplan-Generator, Schlaf-Log, Dehnroutinen mit Timer, Backup, PWA. Plan für die weiteren Phasen steht in `CLAUDE.md`.

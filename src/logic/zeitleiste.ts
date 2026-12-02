@@ -25,6 +25,7 @@ export interface Block {
   start: number // Minuten seit Mitternacht
   ende: number
   titel: string
+  kurz?: string // Kürzel für enge Ansichten (Wochenplaner)
   ort?: string
   info?: string
   kursId?: string
@@ -80,6 +81,7 @@ export function termineAm(datum: Date, termine: Termin[]): Termin[] {
   const wt = wochentag(datum)
   return termine.filter((t) => {
     if (t.datum) return t.datum === iso
+    if (t.ausfall?.includes(iso)) return false
     const w = t.wiederholung
     if (!w || !w.wochentage.includes(wt)) return false
     if (w.ab && iso < w.ab) return false
@@ -126,6 +128,7 @@ export function zeitleiste(datum: Date, d: TagesDaten): Block[] {
       start: s.start,
       ende: s.ende,
       titel: kursName(s.kurs),
+      kurz: s.kurs?.kuerzel,
       ort: s.raum,
       info:
         s.aenderung?.typ === 'vertretung'
@@ -244,6 +247,22 @@ export function jetztUndNaechstes(bloecke: Block[], jetztMin: number): JetztInfo
     (b) => b.start > jetztMin && b.art !== 'pause' && b.art !== 'ausfall' && b.id !== jetzt?.id,
   )
   return { jetzt, naechstes }
+}
+
+/** Nächster Tag (ab morgen, höchstens 3 Wochen voraus), an dem ein Kurs Unterricht hat. Für Fälligkeiten. */
+export function naechsteStunde(kursId: string, ab: Date, d: TagesDaten): Date | null {
+  for (let i = 1; i <= 21; i++) {
+    const tag = plusTage(ab, i)
+    if (stundenAm(tag, d).some((s) => s.kurs?.id === kursId && !s.faelltAus)) return tag
+  }
+  return null
+}
+
+/** "3–4" → [3, 4] (Doppelstunde), "5" → [5] */
+export function stundenNummern(nr?: string): number[] {
+  const [a, b] = (nr ?? '').split('–').map(Number)
+  if (!b) return [a]
+  return Array.from({ length: b - a + 1 }, (_, i) => a + i)
 }
 
 export function morgen(datum: Date): Date {

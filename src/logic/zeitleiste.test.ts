@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { jetztUndNaechstes, stundenAm, zeitleiste } from './zeitleiste'
+import { jetztUndNaechstes, naechsteStunde, stundenAm, zeitleiste } from './zeitleiste'
+import { toISO } from './zeit'
 import { MONTAG, plan, tagesDaten } from './testdaten'
 import { hhmm, minuten, plusTage } from './zeit'
 
@@ -101,5 +102,14 @@ describe('Jetzt und als Nächstes', () => {
     const { jetzt, naechstes } = jetztUndNaechstes(z, minuten('06:30'))
     expect(jetzt).toBeUndefined()
     expect(naechstes?.titel).toBe('Mathematik')
+  })
+})
+
+describe('Nächste Stunde eines Kurses', () => {
+  it('findet den nächsten Unterrichtstag für die Fälligkeit', () => {
+    const d = tagesDaten()
+    expect(toISO(naechsteStunde('d', MONTAG, d)!)).toBe('2026-12-08') // Deutsch Di
+    expect(toISO(naechsteStunde('m', MONTAG, d)!)).toBe('2026-12-14') // Mathe erst nächsten Mo
+    expect(naechsteStunde('gibtsnicht', MONTAG, d)).toBeNull()
   })
 })

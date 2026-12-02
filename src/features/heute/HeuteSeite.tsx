@@ -3,19 +3,14 @@ import { useJetzt, useTagesDaten } from '../../db/hooks'
 import { abWoche } from '../../logic/abwoche'
 import { schlafPlan } from '../../logic/schlaf'
 import { minutenJetzt, plusTage, toISO, vonISO } from '../../logic/zeit'
-import { jetztUndNaechstes, zeitleiste, type Block } from '../../logic/zeitleiste'
+import { jetztUndNaechstes, stundenNummern, zeitleiste, type Block } from '../../logic/zeitleiste'
 import { Abschnitt, Leer, Seite, Segmente } from '../../ui/bausteine'
 import { AenderungBlatt } from './AenderungBlatt'
 import { JetztKarte } from './JetztKarte'
+import { Abendroutine, KompaktKarten } from './Karten'
 import { Zeitleiste } from './Zeitleiste'
 import { TerminBlatt } from '../planer/TerminBlatt'
 import { useNavigate } from 'react-router'
-
-function stundenAus(nr?: string): number[] {
-  const [a, b] = (nr ?? '').split('–').map(Number)
-  if (!b) return [a]
-  return Array.from({ length: b - a + 1 }, (_, i) => a + i)
-}
 
 const datumFormat = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })
 
@@ -51,6 +46,8 @@ export function HeuteSeite() {
       }
     >
       {istHeute && <JetztKarte jetzt={laeuft} naechstes={naechstes} jetztMin={jetztMin} bettText={plan.bettText} />}
+      {istHeute && <Abendroutine daten={daten} jetzt={jetzt} bettText={plan.bettText} />}
+      {istHeute && <KompaktKarten daten={daten} jetzt={jetzt} bettText={plan.bettText} />}
 
       <Abschnitt
         titel={istHeute ? 'Dein Tag' : 'Morgen'}
@@ -86,7 +83,7 @@ export function HeuteSeite() {
           offen
           onZu={() => setGewaehlt(null)}
           datum={toISO(datum)}
-          stunden={stundenAus(gewaehlt.stundeNr)}
+          stunden={stundenNummern(gewaehlt.stundeNr)}
           fach={gewaehlt.titel.replace(' entfällt', '')}
         />
       )}

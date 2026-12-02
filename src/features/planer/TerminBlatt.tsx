@@ -29,6 +29,7 @@ function leer(vorgabe?: Partial<Termin>): Termin {
     wiederholung: { wochentage: [] },
     fest: false,
     ...vorgabe,
+    ...(vorgabe?.datum ? { wiederholung: undefined } : {}),
   }
 }
 
@@ -38,11 +39,13 @@ export function TerminBlatt({
   onZu,
   terminId,
   vorgabe,
+  datum,
 }: {
   offen: boolean
   onZu: () => void
   terminId?: string
   vorgabe?: Partial<Termin>
+  datum?: string // Tag, von dem aus der Termin geöffnet wurde (für „nur an diesem Tag streichen“)
 }) {
   const [t, setT] = useState<Termin>(() => leer(vorgabe))
   const [neu, setNeu] = useState(true)
@@ -90,6 +93,12 @@ export function TerminBlatt({
 
   async function loeschen() {
     await db.termine.delete(t.id)
+    onZu()
+  }
+
+  async function nurDiesmalStreichen() {
+    if (!datum) return
+    await db.termine.update(t.id, { ausfall: [...(t.ausfall ?? []), datum] })
     onZu()
   }
 
@@ -222,6 +231,12 @@ export function TerminBlatt({
           <span className="block text-sm text-tinte-2">Feste Termine (Verein, Unterricht) lassen sich im Planer nicht verschieben.</span>
         </span>
       </label>
+
+      {!neu && woechentlich && datum && (
+        <Knopf className="mt-2 w-full" onClick={nurDiesmalStreichen}>
+          Nur am {new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' }).format(new Date(datum + 'T12:00'))} streichen
+        </Knopf>
+      )}
 
       {fehler && (
         <p role="alert" className="mt-2 font-semibold text-gefahr">

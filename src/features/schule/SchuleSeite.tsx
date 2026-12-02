@@ -4,6 +4,8 @@ import { db } from '../../db/db'
 import { toISO, vonISO } from '../../logic/zeit'
 import { Abschnitt, Knopf, Seite, Segmente } from '../../ui/bausteine'
 import { IconLoeschen } from '../../ui/Icons'
+import { Aufgaben } from './Aufgaben'
+import { Klausuren } from './Klausuren'
 import { KursEditor } from './KursEditor'
 import { StundenplanEditor } from './StundenplanEditor'
 
@@ -42,21 +44,25 @@ function Aenderungen() {
 }
 
 export function SchuleSeite() {
-  const [bereich, setBereich] = useState<'plan' | 'kurse'>('plan')
+  const [bereich, setBereich] = useState<'plan' | 'aufgaben' | 'klausuren' | 'kurse'>('plan')
   return (
     <Seite titel="Schule">
       <div className="mb-5">
         <Segmente label="Bereich" wert={bereich} onWahl={setBereich}
-          werte={[{ wert: 'plan', text: 'Stundenplan' }, { wert: 'kurse', text: 'Kurse' }]} />
+          werte={[{ wert: 'plan', text: 'Plan' }, { wert: 'aufgaben', text: 'Aufgaben' }, { wert: 'klausuren', text: 'Klausuren' }, { wert: 'kurse', text: 'Kurse' }]} />
       </div>
       {bereich === 'plan' ? (
         <>
           <Abschnitt><StundenplanEditor /></Abschnitt>
           <Abschnitt titel="Vertretung und Ausfall"><Aenderungen /></Abschnitt>
           <Abschnitt titel="Bald hier">
-            <p className="text-[15px] text-tinte-2">Hausaufgaben und Klausuren kommen in Phase 2, der Abi-Notenrechner in Phase 3.</p>
+            <p className="text-[15px] text-tinte-2">Der Abi-Notenrechner kommt in Phase 3.</p>
           </Abschnitt>
         </>
+      ) : bereich === 'aufgaben' ? (
+        <Aufgaben />
+      ) : bereich === 'klausuren' ? (
+        <Klausuren />
       ) : (
         <KursEditor schnellwahl />
       )}

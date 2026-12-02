@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { BEREICHE, BEREICH_LISTE, FARB_AUSWAHL } from '../../config/bereiche'
 import { db } from '../../db/db'
 import { loescheAlles } from '../../db/backup'
@@ -36,6 +36,25 @@ export function MehrSeite() {
 
   return (
     <Seite titel="Mehr">
+      <Abschnitt>
+        <ul className="divide-y divide-linie overflow-hidden rounded-2xl bg-flaeche">
+          {[
+            { zu: '/schlaf', titel: 'Schlaf', text: 'Bettzeit, Wecker, Schlaf-Log' },
+            { zu: '/dehnen', titel: 'Dehnen', text: 'Geführte Routinen mit Timer' },
+          ].map((l) => (
+            <li key={l.zu}>
+              <Link to={l.zu} className="flex min-h-14 items-center justify-between gap-3 px-4 py-2 hover:bg-flaeche-2">
+                <span>
+                  <span className="block font-semibold">{l.titel}</span>
+                  <span className="block text-sm text-tinte-2">{l.text}</span>
+                </span>
+                <span aria-hidden="true" className="text-tinte-2">›</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Abschnitt>
+
       <Abschnitt titel="Darstellung">
         <div className="mb-4">
           <Segmente<Einstellungen['theme']> label="Farbmodus" wert={e.theme} onWahl={(theme) => speichereEinstellungen({ theme })}
@@ -120,7 +139,7 @@ export function MehrSeite() {
         </div>
       </Abschnitt>
 
-      <p className="flex items-center gap-2 text-sm text-tinte-2"><IconMond /> Mein Tag, Phase 1</p>
+      <p className="flex items-center gap-2 text-sm text-tinte-2"><IconMond /> Mein Tag, Phase 2</p>
 
       <Blatt offen={loeschFrage} onZu={() => setLoeschFrage(false)} titel="Alle Daten löschen?"
         fuss={

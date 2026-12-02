@@ -5,6 +5,7 @@ import { WOCHENTAGE_KURZ } from '../../config/stundenraster'
 import { Abschnitt, Seite } from '../../ui/bausteine'
 import { TerminListe } from '../planer/TerminListe'
 import type { Belastung } from '../../db/types'
+import { RoutinenListe, SerieAnzeige } from './Dehnen'
 
 const STUFE: Record<Belastung, number> = { leicht: 1, mittel: 2, hart: 3 }
 
@@ -51,8 +52,12 @@ export function TrainingSeite() {
           vorgabe={{ bereich: 'training', typ: 'volleyball', titel: 'Volleyball', belastung: 'mittel' }}
         />
       </Abschnitt>
+      <Abschnitt titel="Dehnen">
+        <div className="mb-3"><SerieAnzeige /></div>
+        <RoutinenListe />
+      </Abschnitt>
       <Abschnitt titel="Bald hier">
-        <p className="text-[15px] text-tinte-2">Gym-Pläne mit Workout-Modus, Spiele mit Saisonbilanz und Packlisten kommen in Phase 3, die Dehnroutine in Phase 2.</p>
+        <p className="text-[15px] text-tinte-2">Gym-Pläne mit Workout-Modus, Spiele mit Saisonbilanz und Packlisten kommen in Phase 3.</p>
       </Abschnitt>
     </Seite>
   )

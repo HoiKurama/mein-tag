@@ -6,6 +6,7 @@ import type {
   Einstellungen,
   Klausur,
   Kurs,
+  GymPlan,
   Note,
   SchlafLog,
   Spiel,
@@ -30,6 +31,7 @@ export class MeinTagDB extends Dexie {
   noten!: EntityTable<Note, 'id'>
   workouts!: EntityTable<Workout, 'id'>
   spiele!: EntityTable<Spiel, 'id'>
+  gymPlaene!: EntityTable<GymPlan, 'id'>
 
   constructor(name = 'mein-tag') {
     super(name)
@@ -47,6 +49,8 @@ export class MeinTagDB extends Dexie {
       workouts: 'id, datum',
       spiele: 'id, datum',
     })
+    // Phase 3: Gym-Pläne als eigene Tabelle
+    this.version(2).stores({ gymPlaene: 'id' })
   }
 }
 
@@ -63,6 +67,7 @@ export const TABELLEN = [
   'noten',
   'workouts',
   'spiele',
+  'gymPlaene',
 ] as const
 export type TabellenName = (typeof TABELLEN)[number]
 

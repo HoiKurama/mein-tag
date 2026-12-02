@@ -10,6 +10,7 @@ import { IconMond } from '../../ui/Icons'
 import { ImportKnopf, ladeBackupHerunter } from './BackupBereich'
 import { AbWochenFelder, SchlafFelder, SchulwegFelder } from './EinstellungsFelder'
 import { RasterEditor } from './RasterEditor'
+import { KalenderBereich } from './KalenderBereich'
 
 function Aufklapp({ titel, untertitel, children }: { titel: string; untertitel?: string; children: React.ReactNode }) {
   return (
@@ -111,6 +112,10 @@ export function MehrSeite() {
         </label>
       </Abschnitt>
 
+      <Abschnitt titel="Kalender">
+        <KalenderBereich />
+      </Abschnitt>
+
       <Abschnitt titel="Backup">
         <p className="mb-3 text-[15px] text-tinte-2">
           Deine Daten liegen nur auf diesem Gerät. Mit einem Backup sicherst du sie oder bringst sie auf ein anderes Gerät.
@@ -139,7 +144,7 @@ export function MehrSeite() {
         </div>
       </Abschnitt>
 
-      <p className="flex items-center gap-2 text-sm text-tinte-2"><IconMond /> Mein Tag, Phase 2</p>
+      <p className="flex items-center gap-2 text-sm text-tinte-2"><IconMond /> Mein Tag, Phase 3</p>
 
       <Blatt offen={loeschFrage} onZu={() => setLoeschFrage(false)} titel="Alle Daten löschen?"
         fuss={

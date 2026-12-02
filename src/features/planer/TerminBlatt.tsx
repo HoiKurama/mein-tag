@@ -6,6 +6,7 @@ import type { Belastung, Termin, TerminTyp } from '../../db/types'
 import { toISO } from '../../logic/zeit'
 import { Blatt, Feld, Knopf, Segmente } from '../../ui/bausteine'
 import { IconLoeschen } from '../../ui/Icons'
+import { Packliste } from '../training/Spiele'
 
 const TYPEN: { wert: TerminTyp; text: string; bereich: Bereich }[] = [
   { wert: 'volleyball', text: 'Volleyball', bereich: 'training' },
@@ -231,6 +232,10 @@ export function TerminBlatt({
           <span className="block text-sm text-tinte-2">Feste Termine (Verein, Unterricht) lassen sich im Planer nicht verschieben.</span>
         </span>
       </label>
+
+      {!neu && datum && (t.bereich === 'training' || t.typ === 'klavier') && (
+        <div className="mt-3 rounded-xl bg-flaeche-2 p-3"><Packliste termin={t} datum={datum} /></div>
+      )}
 
       {!neu && woechentlich && datum && (
         <Knopf className="mt-2 w-full" onClick={nurDiesmalStreichen}>

@@ -27,6 +27,8 @@ export interface Einstellungen {
   theme: 'system' | 'hell' | 'dunkel'
   erinnerungen: boolean
   farben: Partial<Record<Bereich, { hell: string; dunkel: string }>>
+  abi?: AbiDaten
+  ignorierteVorschlaege?: string[]
 }
 
 export interface Kurs {
@@ -70,9 +72,22 @@ export interface Termin {
   fest: boolean
   belastung?: Belastung
   notiz?: string
+  packliste?: string[] // eigene Packliste, sonst Vorlage nach Typ
+  gepackt?: Record<string, string[]> // je Datum: abgehakte Dinge
+  spiel?: SpielInfo // nur bei typ 'spiel'
   ausfall?: string[] // Daten, an denen ein wöchentlicher Termin nicht stattfindet
   serieId?: string // Einzeltermin, der aus einem wöchentlichen Termin verschoben wurde
   klausurId?: string // Lernblock aus dem Lernplan-Generator
+}
+
+export interface SpielInfo {
+  sportart: 'volleyball' | 'badminton'
+  gegner?: string
+  treffpunkt?: string // Uhrzeit "HH:MM"
+  treffort?: string
+  abfahrt?: string // Uhrzeit "HH:MM"
+  heim?: boolean
+  saetze?: { eigen: number; gegner: number }[]
 }
 
 // --- ab Phase 2 ---
@@ -110,18 +125,48 @@ export interface DehnLog {
 
 // --- ab Phase 3 ---
 export interface Note {
-  id: string
+  id: string // "kursId|Q1.1"
   kursId: string
   halbjahr: 'Q1.1' | 'Q1.2' | 'Q2.1' | 'Q2.2'
-  punkte: number
+  punkte?: number
   prognose: boolean
+  belegt?: boolean // false = Kurs in diesem Halbjahr nicht belegt
+  pflicht?: boolean // muss eingebracht werden
+  klausur?: number
+  somi?: number
+  klausurAnteil?: number // 0–100 Prozent
+}
+
+export interface AbiDaten {
+  pruefungen: { fach: 1 | 2 | 3 | 4; schriftlich?: number; muendlich?: number }[]
+  bll: number | null // besondere Lernleistung
+  zielNote?: number
+}
+
+export interface GymPlan {
+  id: string
+  name: string
+  beschreibung?: string
+  kurz?: boolean
+  uebungen: { name: string; saetze: number; wdh: number; einheit?: 'wdh' | 'sek'; pauseSek: number }[]
+}
+
+export interface WorkoutSatz {
+  uebung: string
+  wdh: number
+  gewicht: number
+  erledigt: boolean
 }
 
 export interface Workout {
   id: string
   datum: string
-  vorlageId?: string
-  saetze: { uebung: string; wdh: number; gewicht: number }[]
+  vorlageId?: string // Id des Gym-Plans
+  planName?: string
+  start?: number // Zeitstempel
+  dauerMin?: number
+  fertig?: boolean
+  saetze: WorkoutSatz[]
 }
 
 export interface Spiel {

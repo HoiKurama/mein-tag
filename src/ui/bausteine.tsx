@@ -94,7 +94,7 @@ export function Segmente<T extends string | number>({
           role="radio"
           aria-checked={w.wert === wert}
           onClick={() => onWahl(w.wert)}
-          className={`min-h-10 flex-1 cursor-pointer rounded-full px-2 text-[15px] font-semibold transition-colors ${
+          className={`min-h-10 flex-1 cursor-pointer rounded-full font-semibold transition-colors ${werte.length > 4 ? 'px-1 text-[14px]' : 'px-2 text-[15px]'} ${
             w.wert === wert ? 'bg-erhaben text-tinte shadow-[0_1px_2px_rgb(0_0_0/0.12)]' : 'text-tinte-2'
           }`}
         >

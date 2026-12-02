@@ -23,7 +23,9 @@ export function TerminListe({
   leerText,
   neuText = 'Termin anlegen',
   vorgabe,
+  ohneSpiele = false,
 }: {
+  ohneSpiele?: boolean
   bereich?: Bereich
   leerText: string
   neuText?: string
@@ -32,8 +34,8 @@ export function TerminListe({
   const heute = toISO(new Date())
   const termine =
     useLiveQuery(() =>
-      db.termine.filter((t) => (!bereich || t.bereich === bereich) && (!t.datum || t.datum >= heute)).toArray(),
-    [bereich, heute]) ?? []
+      db.termine.filter((t) => (!bereich || t.bereich === bereich) && (!t.datum || t.datum >= heute) && !(ohneSpiele && t.typ === 'spiel')).toArray(),
+    [bereich, heute, ohneSpiele]) ?? []
   const [offen, setOffen] = useState<{ id?: string } | null>(null)
 
   const sortiert = [...termine].sort((a, b) => {

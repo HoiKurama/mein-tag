@@ -8,6 +8,7 @@ import { Abschnitt, Leer, Seite, Segmente } from '../../ui/bausteine'
 import { AenderungBlatt } from './AenderungBlatt'
 import { JetztKarte } from './JetztKarte'
 import { Abendroutine, KompaktKarten } from './Karten'
+import { Vorschlaege } from './Vorschlaege'
 import { Zeitleiste } from './Zeitleiste'
 import { TerminBlatt } from '../planer/TerminBlatt'
 import { useNavigate } from 'react-router'
@@ -47,6 +48,7 @@ export function HeuteSeite() {
     >
       {istHeute && <JetztKarte jetzt={laeuft} naechstes={naechstes} jetztMin={jetztMin} bettText={plan.bettText} />}
       {istHeute && <Abendroutine daten={daten} jetzt={jetzt} bettText={plan.bettText} />}
+      {istHeute && <Vorschlaege daten={daten} jetzt={jetzt} />}
       {istHeute && <KompaktKarten daten={daten} jetzt={jetzt} bettText={plan.bettText} />}
 
       <Abschnitt

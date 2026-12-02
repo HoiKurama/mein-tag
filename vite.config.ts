@@ -37,5 +37,6 @@ export default defineConfig(({ mode }) => ({
   ],
   test: {
     environment: 'node',
+    env: { TZ: 'Europe/Berlin' }, // Tests rechnen mit deutscher Zeit (Sommer/Winter)
   },
 }))

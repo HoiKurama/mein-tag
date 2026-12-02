@@ -36,6 +36,9 @@ Konsole ohne Fehler. Vorschau-Konfiguration `mein-tag` und `mein-tag-build` in `
    Konflikte; Hausaufgaben; Klausuren mit Lernplan-Generator; Schlafseite mit Log; Dehnroutinen mit Timer und
    Serie; Kompaktkarten und Abendroutine auf Heute. Wöchentliche Termine: einzelne Tage über `ausfall`,
    „nur diesmal verschoben“ als Einzeltermin mit `serieId`.
-3. Training komplett (Gym-Workout-Modus, Verlauf, Spiele, Saisonbilanz, Packlisten), Abi-Notenrechner nach
-   APO-GOSt (Regeln in `src/config/abi-regeln.ts`), Vorschlags-Engine, ICS-Export/-Import.
+3. ✅ Training komplett (Gym-Pläne in Tabelle `gymPlaene` ab DB-Version 2, Workout-Modus, Verlauf, Spiele als
+   Termine mit `typ: 'spiel'` und `spiel`-Feld, Saisonbilanz, Packlisten), Abi-Rechner (Regeln in
+   `src/config/abi-regeln.ts`, Logik `src/logic/abi.ts`), Vorschlags-Engine (`src/logic/vorschlaege/`, neue Regel
+   in `regeln.ts` anlegen und in `REGELN` eintragen), ICS-Export/-Import (`src/logic/ics.ts`).
 4. Optional: Kalender-Abo, Push-Erinnerungen, Sync zwischen Geräten (braucht kleinen Server).
+   Idee: Schlaf/Workouts der Uhr über Apple Health + iPhone-Kurzbefehl, Daten im URL-Fragment (`#/import?...`).

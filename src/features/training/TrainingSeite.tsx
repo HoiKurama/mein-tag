@@ -6,6 +6,8 @@ import { Abschnitt, Seite } from '../../ui/bausteine'
 import { TerminListe } from '../planer/TerminListe'
 import type { Belastung } from '../../db/types'
 import { RoutinenListe, SerieAnzeige } from './Dehnen'
+import { GymBereich } from './Gym'
+import { Packliste, SpieleBereich } from './Spiele'
 
 const STUFE: Record<Belastung, number> = { leicht: 1, mittel: 2, hart: 3 }
 
@@ -37,6 +39,33 @@ function Wochenstreifen() {
   )
 }
 
+/** Heutige Trainings mit Packliste zum Abhaken. */
+function HeuteTraining() {
+  const daten = useTagesDaten()
+  if (!daten) return null
+  const heute = new Date()
+  const liste = termineAm(heute, daten.termine).filter((t) => t.bereich === 'training').sort((a, b) => a.beginn.localeCompare(b.beginn))
+  if (!liste.length) return <p className="text-[15px] text-tinte-2">Heute steht kein Training an.</p>
+  return (
+    <ul className="flex flex-col gap-2">
+      {liste.map((t) => (
+        <li key={t.id}>
+          <details className="group rounded-2xl bg-flaeche [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2">
+              <span>
+                <span className="block font-semibold">{t.titel}</span>
+                <span className="zahl block text-sm text-tinte-2">{t.beginn}–{t.ende}{t.ort ? `, ${t.ort}` : ''}{t.spiel?.treffpunkt ? `, Treffen ${t.spiel.treffpunkt}` : ''}</span>
+              </span>
+              <span className="text-sm font-semibold text-training">Packliste</span>
+            </summary>
+            <div className="px-4 pb-4"><Packliste termin={t} datum={toISO(heute)} /></div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function TrainingSeite() {
   return (
     <Seite titel="Training">
@@ -44,9 +73,13 @@ export function TrainingSeite() {
         <Wochenstreifen />
         <p className="mt-2 text-sm text-tinte-2">Je höher der Balken, desto härter der Tag.</p>
       </Abschnitt>
+      <Abschnitt titel="Heute"><HeuteTraining /></Abschnitt>
+      <Abschnitt titel="Gym"><GymBereich /></Abschnitt>
+      <Abschnitt titel="Spiele und Turniere"><SpieleBereich /></Abschnitt>
       <Abschnitt titel="Trainingszeiten">
         <TerminListe
           bereich="training"
+          ohneSpiele
           leerText="Trag hier Volleyball, Badminton, Laufen und Gym ein. Sie erscheinen dann in deiner Zeitleiste."
           neuText="Training anlegen"
           vorgabe={{ bereich: 'training', typ: 'volleyball', titel: 'Volleyball', belastung: 'mittel' }}
@@ -55,9 +88,6 @@ export function TrainingSeite() {
       <Abschnitt titel="Dehnen">
         <div className="mb-3"><SerieAnzeige /></div>
         <RoutinenListe />
-      </Abschnitt>
-      <Abschnitt titel="Bald hier">
-        <p className="text-[15px] text-tinte-2">Gym-Pläne mit Workout-Modus, Spiele mit Saisonbilanz und Packlisten kommen in Phase 3.</p>
       </Abschnitt>
     </Seite>
   )

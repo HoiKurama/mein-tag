@@ -47,6 +47,19 @@ export function JetztKarte({
     )
   }
 
+  if (jetzt?.art === 'schlaf') {
+    return (
+      <section aria-label="Jetzt" className="relative mb-7 overflow-hidden rounded-[22px] p-5 pl-6" style={{ background: `color-mix(in srgb, ${farbe} 16%, var(--flaeche))` }}>
+        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5" style={{ background: farbe }} />
+        <p className="text-[15px] font-semibold" style={{ color: farbe }}>Jetzt</p>
+        <p className="font-display text-[26px] font-semibold leading-tight">Zeit fürs Bett</p>
+        <p className="mt-1 text-[15px] text-tinte-2">
+          Schlafenszeit war um <span className="zahl font-semibold text-tinte">{hhmm(jetzt.start)}</span>. {jetzt.info}.
+        </p>
+      </section>
+    )
+  }
+
   const rest = jetzt ? jetzt.ende - jetztMin : haupt.start - jetztMin
   const anteil = jetzt ? Math.min(1, Math.max(0, (jetztMin - jetzt.start) / (jetzt.ende - jetzt.start))) : 0
   const freieZeit = jetzt && (jetzt.art === 'frei' || jetzt.art === 'pause')

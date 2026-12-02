@@ -40,5 +40,7 @@ Konsole ohne Fehler. Vorschau-Konfiguration `mein-tag` und `mein-tag-build` in `
    Termine mit `typ: 'spiel'` und `spiel`-Feld, Saisonbilanz, Packlisten), Abi-Rechner (Regeln in
    `src/config/abi-regeln.ts`, Logik `src/logic/abi.ts`), Vorschlags-Engine (`src/logic/vorschlaege/`, neue Regel
    in `regeln.ts` anlegen und in `REGELN` eintragen), ICS-Export/-Import (`src/logic/ics.ts`).
-4. Optional: Kalender-Abo, Push-Erinnerungen, Sync zwischen Geräten (braucht kleinen Server).
-   Idee: Schlaf/Workouts der Uhr über Apple Health + iPhone-Kurzbefehl, Daten im URL-Fragment (`#/import?...`).
+4. Teilweise ✅ Health-Import ohne Server (`src/logic/healthImport.ts`, `features/mehr/HealthImport.tsx`): Kurzbefehl
+   kopiert `mein-tag:schlaf?bett=…&auf=…` in die Zwischenablage, Knopf „Aus Health einfügen“ auf der Schlafseite.
+   Zusätzlich Import-Adresse `#/import?bett=…&auf=…` (nur für Safari, Homescreen-Apps haben eigenen Speicher).
+   Offen und noch nicht gewünscht: Sync, Push, Kalender-Abo. Falls später: Cloudflare Workers (vom Nutzer gewählt).

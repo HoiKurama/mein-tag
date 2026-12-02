@@ -16,6 +16,11 @@ App online: https://hoikurama.github.io/mein-tag/
 Jedes Gerät hat seinen eigenen Speicher. Daten vom Mac aufs iPhone bringst du so: am Mac „Backup speichern“,
 Datei per AirDrop aufs iPhone, dort „Backup einlesen“.
 
+## Schlaf aus Apple Health (z. B. Amazfit über Zepp)
+Ein iPhone-Kurzbefehl kopiert die letzte Nacht als Text in die Zwischenablage, in der App tippst du auf
+„Aus Health einfügen“. Die genaue Anleitung steht in der App unter Mehr → Schlaf → „Mit Apple Health verbinden“.
+Die Daten verlassen das iPhone nicht.
+
 ## Am Mac starten (zum Entwickeln)
 Node.js liegt in `~/.local/node` (ohne Admin installiert). Einmalig im Terminal-Tab:
 
@@ -67,7 +72,7 @@ src/ui/        gemeinsame Bausteine (Knöpfe, Blätter, Navigation, Symbole)
 ```
 
 ## Stand
-Phase 3 von 4: Stundenplan mit A/B-Wochen und Vertretungen, Heute mit Zeitleiste, Vorschlägen, Kompaktkarten und
+Phase 3 von 4 plus Health-Import aus Phase 4: Stundenplan mit A/B-Wochen und Vertretungen, Heute mit Zeitleiste, Vorschlägen, Kompaktkarten und
 Abendroutine, Planer (Tag/Woche, Verschieben, Vorlagen, Überschneidungen), Hausaufgaben, Klausuren mit
 Lernplan-Generator, Abi-Rechner (NRW), Schlaf-Log, Dehnroutinen, Gym-Workout-Modus mit Verlauf, Spiele mit
 Saisonbilanz und Packlisten, Kalender-Export/-Import (.ics), Backup, PWA.

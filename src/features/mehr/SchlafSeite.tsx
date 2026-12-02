@@ -9,6 +9,8 @@ import { dauerText, plusTage, toISO, wochentag } from '../../logic/zeit'
 import { Abschnitt, Feld, Knopf, Seite, Segmente } from '../../ui/bausteine'
 import { SchlafFelder, SchulwegFelder } from './EinstellungsFelder'
 import { WOCHENTAGE_KURZ } from '../../config/stundenraster'
+import type { HealthSchlaf } from '../../logic/healthImport'
+import { HealthEinfuegen, KurzbefehlAnleitung, SchlafBestaetigen } from './HealthImport'
 
 const GEFUEHL = ['', 'sehr müde', 'müde', 'okay', 'fit', 'sehr fit']
 
@@ -19,6 +21,7 @@ function NachtEintragen({ vorgabeBett, vorgabeAuf }: { vorgabeBett: string; vorg
   const [auf, setAuf] = useState(vorgabeAuf)
   const [gefuehl, setGefuehl] = useState<SchlafLog['gefuehl']>(3)
   const [bearbeiten, setBearbeiten] = useState(false)
+  const [ausHealth, setAusHealth] = useState<HealthSchlaf | null>(null)
 
   useEffect(() => {
     if (vorhanden) {
@@ -27,6 +30,10 @@ function NachtEintragen({ vorgabeBett, vorgabeAuf }: { vorgabeBett: string; vorg
       setGefuehl(vorhanden.gefuehl)
     }
   }, [vorhanden])
+
+  if (ausHealth) {
+    return <SchlafBestaetigen schlaf={ausHealth} onFertig={() => { setAusHealth(null); setBearbeiten(false) }} />
+  }
 
   if (vorhanden && !bearbeiten) {
     return (
@@ -59,6 +66,9 @@ function NachtEintragen({ vorgabeBett, vorgabeAuf }: { vorgabeBett: string; vorg
         werte={[1, 2, 3, 4, 5].map((g) => ({ wert: g, text: String(g) }))} />
       <p className="mt-1 text-sm text-tinte-2">1 = sehr müde, 5 = sehr fit. Gerade: {GEFUEHL[gefuehl]}.</p>
       <Knopf art="haupt" className="mt-4 w-full" onClick={speichern}>Nacht speichern</Knopf>
+      <div className="mt-3 border-t border-linie pt-3">
+        <HealthEinfuegen onSchlaf={setAusHealth} />
+      </div>
     </div>
   )
 }
@@ -119,6 +129,7 @@ export function SchlafSeite() {
 
       <Abschnitt titel="Letzte Nacht">
         <NachtEintragen vorgabeBett={gestern.bettText} vorgabeAuf={gestern.weckerText} />
+        <div className="mt-3"><KurzbefehlAnleitung /></div>
       </Abschnitt>
 
       <Abschnitt titel="Diese Woche">

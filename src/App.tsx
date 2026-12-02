@@ -8,6 +8,7 @@ import { Einrichtung } from './features/einrichtung/Einrichtung'
 import { HeuteSeite } from './features/heute/HeuteSeite'
 import { MehrSeite } from './features/mehr/MehrSeite'
 import { SchlafSeite } from './features/mehr/SchlafSeite'
+import { ImportSeite } from './features/mehr/HealthImport'
 import { DehnenSpieler, DehnenUebersicht } from './features/training/Dehnen'
 import { VerlaufSeite } from './features/training/Verlauf'
 import { WorkoutSeite } from './features/training/Workout'
@@ -51,6 +52,7 @@ function Rahmen({ e }: { e: Einstellungen }) {
         <Route path="/training" element={<TrainingSeite />} />
         <Route path="/mehr" element={<MehrSeite />} />
         <Route path="/schlaf" element={<SchlafSeite />} />
+        <Route path="/import" element={<ImportSeite />} />
         <Route path="/dehnen" element={<DehnenUebersicht />} />
         <Route path="/dehnen/:id" element={<DehnenSpieler />} />
         <Route path="/gym/verlauf" element={<VerlaufSeite />} />

@@ -1,0 +1,39 @@
+# Mein Tag
+
+Web-App (PWA) für den Schulalltag eines Schülers in der Q1 (NRW): Schule, Training, Schlaf. Ersetzt die frühere
+Kalender-App „Gezeiten“. Der Nutzer ist Schüler, kein Entwickler: Deutsch, Alltagssprache, Fachbegriffe kurz erklären.
+
+## Wichtig
+- **Öffentliches Repo** (`HoiKurama/mein-tag`, GitHub Pages). Nie persönliche Daten committen: keine echten
+  Stundenpläne, Namen von Lehrkräften oder Mitschülern, Noten. Testdaten sind erfunden.
+- Echte Startdaten liegen außerhalb des Repos in `../../privat-lokal/mein-tag/` und werden über
+  „Backup einlesen“ in die App geladen.
+- Pushen ist erlaubt (GitHub Pages ist so gewollt). Vor jedem Push `git diff --cached` auf persönliche Daten prüfen.
+- Node liegt in `~/.local/node/bin` und ist evtl. nicht im PATH: Befehle mit
+  `export PATH="$HOME/.local/node/bin:$PATH";` beginnen.
+
+## Technik
+Vite 8, React 19, TypeScript 7, Tailwind 4, Dexie 4 (IndexedDB), react-router 8 (HashRouter), vite-plugin-pwa, Vitest.
+
+- Regeln und Startwerte nur in `src/config/`, Rechenlogik nur als reine Funktionen in `src/logic/` (mit Tests).
+- Datenbank-Schema in `src/db/db.ts`. Bei Änderungen eine neue `version()` anlegen, nie die alte ändern.
+  Backup-Format (`src/db/backup.ts`) bei Bedarf hochzählen und alte Versionen weiter einlesen können.
+- Gestaltung „Hallenboden“: Farben als CSS-Variablen in `src/index.css` (Hell und Dunkel), Bereichsfarben aus
+  `src/config/bereiche.ts`. Schriften: Atkinson Hyperlegible Next (Text), Bricolage Grotesque (Zahlen, Titel).
+  Tap-Flächen mindestens 44 px, Uhrzeiten mit Klasse `zahl` (tabellarische Ziffern).
+  Grundstile stehen in `@layer base`, sonst überschreiben sie Tailwind-Klassen.
+- Im Entwicklungsmodus ist die Datenbank als `window.meinTagDb` erreichbar (für Tests im Browser).
+  Zum Testen mit Beispieldaten `http://127.0.0.1:5174` statt `localhost` nehmen: eigene Datenbank.
+
+## Prüfen vor „fertig“
+`npm test`, `npm run build`, `npm run lint` (nur Warnungen erlaubt), Vorschau bei 375 px in Hell und Dunkel,
+Konsole ohne Fehler. Vorschau-Konfiguration `mein-tag` und `mein-tag-build` in `../../.claude/launch.json`.
+
+## Phasen
+1. ✅ Grundgerüst, Navigation, Datenmodell, Ersteinrichtung, Stundenplan (A/B, Vertretung), Heute mit
+   Zeitleiste, Termine, Backup, PWA/Offline, GitHub Pages.
+2. Planer Tag/Woche mit Drag & Drop, Tagesvorlagen, Konflikte; Hausaufgaben; Klausuren mit Lernplan-Generator;
+   Schlafrechner-Seite mit Log; Dehnroutinen mit Timer und Streak; Kompaktkarten und Abendroutine auf Heute.
+3. Training komplett (Gym-Workout-Modus, Verlauf, Spiele, Saisonbilanz, Packlisten), Abi-Notenrechner nach
+   APO-GOSt (Regeln in `src/config/abi-regeln.ts`), Vorschlags-Engine, ICS-Export/-Import.
+4. Optional: Kalender-Abo, Push-Erinnerungen, Sync zwischen Geräten (braucht kleinen Server).

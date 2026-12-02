@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+
+/*
+  Gestaltung „Hallenboden“: ruhiger, leicht grünlich-grauer Grund wie ein Sporthallenboden,
+  tiefes Schieferblau als Schrift. Die Bereichsfarben sind die einzige Buntheit.
+  Text: Atkinson Hyperlegible Next (sehr gut lesbar). Zahlen und Überschriften: Bricolage Grotesque.
+*/
+
+@custom-variant dark (&:where([data-theme='dunkel'], [data-theme='dunkel'] *));
+
+:root {
+  --bg: #f2f4f1;
+  --flaeche: #ffffff;
+  --flaeche-2: #e7ebe5;
+  --erhaben: #ffffff;
+  --tinte: #18222f;
+  --tinte-2: #4c5766;
+  --linie: #d3d9d0;
+  --fokus: #2f55c4;
+  --gefahr: #b42318;
+  --c-schule: #2f55c4;
+  --c-lernen: #7444c2;
+  --c-training: #0b7f5a;
+  --c-schlaf: #3e4c78;
+  --c-freizeit: #a86a00;
+  color-scheme: light;
+}
+
+[data-theme='dunkel'] {
+  --bg: #10161f;
+  --flaeche: #18202b;
+  --flaeche-2: #222c39;
+  --erhaben: #364357;
+  --tinte: #e7ecf2;
+  --tinte-2: #a3aebb;
+  --linie: #2e3948;
+  --fokus: #8aa6ff;
+  --gefahr: #ff8a80;
+  --c-schule: #8aa6ff;
+  --c-lernen: #c3a2ff;
+  --c-training: #4fd6a3;
+  --c-schlaf: #a7b4e0;
+  --c-freizeit: #f2c25b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-grund: var(--bg);
+  --color-erhaben: var(--erhaben);
+  --color-flaeche: var(--flaeche);
+  --color-flaeche-2: var(--flaeche-2);
+  --color-tinte: var(--tinte);
+  --color-tinte-2: var(--tinte-2);
+  --color-linie: var(--linie);
+  --color-fokus: var(--fokus);
+  --color-gefahr: var(--gefahr);
+  --color-schule: var(--c-schule);
+  --color-lernen: var(--c-lernen);
+  --color-training: var(--c-training);
+  --color-schlaf: var(--c-schlaf);
+  --color-freizeit: var(--c-freizeit);
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+}
+
+/* Grundstile im Layer „base“, damit Tailwind-Klassen sie überschreiben können */
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--tinte);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Zahlen und Uhrzeiten springen nicht */
+  .zahl {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum' 1, 'lnum' 1;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--fokus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  input,
+  select,
+  textarea {
+    background: var(--flaeche);
+    border: 1px solid var(--linie);
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  textarea {
+    padding: 10px 12px;
+  }
+  input[type='checkbox'] {
+    width: 22px;
+    min-height: 22px;
+    accent-color: var(--fokus);
+  }
+  input[type='time'] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Freie Zeit: schraffiert, damit sie sofort ins Auge fällt */
+.schraffur {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--tinte) 7%, transparent) 0 6px,
+    transparent 6px 14px
+  );
+}
+
+dialog.sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88dvh;
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  padding: 0;
+  background: var(--flaeche);
+  color: var(--tinte);
+}
+dialog.sheet::backdrop {
+  background: rgb(10 14 20 / 0.45);
+}
+dialog.sheet[open] {
+  animation: sheet-rein 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes sheet-rein {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

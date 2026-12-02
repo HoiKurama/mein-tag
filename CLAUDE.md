@@ -26,7 +26,7 @@ Vite 8, React 19, TypeScript 7, Tailwind 4, Dexie 4 (IndexedDB), react-router 8 
   Zum Testen mit Beispieldaten `http://127.0.0.1:5174` statt `localhost` nehmen: eigene Datenbank.
 
 ## Prüfen vor „fertig“
-`npm test`, `npm run build`, `npm run lint` (nur Warnungen erlaubt), Vorschau bei 375 px in Hell und Dunkel,
+`npm test`, `npm run build`, `npm run lint` (nur Warnungen erlaubt). Veröffentlichen mit `npm run veroeffentlichen` (Zweig gh-pages), Vorschau bei 375 px in Hell und Dunkel,
 Konsole ohne Fehler. Vorschau-Konfiguration `mein-tag` und `mein-tag-build` in `../../.claude/launch.json`.
 
 ## Phasen

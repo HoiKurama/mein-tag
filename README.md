@@ -41,9 +41,18 @@ Die App läuft dann unter http://localhost:5173.
 | `npm run lint` | Code auf typische Fehler prüfen |
 
 ## Hosting (GitHub Pages, kostenlos)
-Bei jedem Push auf `main` baut GitHub die App, lässt die Tests laufen und veröffentlicht sie
-(`.github/workflows/pages.yml`). Einmalig muss in den Repo-Einstellungen unter **Settings → Pages → Source**
-„GitHub Actions“ eingestellt sein. Den Status siehst du im Tab **Actions** des Repos.
+Veröffentlichen mit einem Befehl:
+
+```bash
+npm run veroeffentlichen
+```
+
+Das Skript (`scripts/veroeffentlichen.sh`) lässt die Tests laufen, baut die App und lädt sie in den Zweig
+`gh-pages` hoch. GitHub Pages zeigt diesen Zweig an (Settings → Pages → „Deploy from a branch“, `gh-pages`).
+
+Automatisch bei jedem Push ginge es mit GitHub Actions. Dafür braucht `gh` einmalig die Berechtigung
+„workflow“ (`gh auth refresh -h github.com -s workflow` im Terminal-Tab). Eine fertige Vorlage liegt lokal in
+`_archiv-vorlage/pages-workflow.yml`.
 
 Alternative ohne öffentliches Repo: Netlify oder Vercel (kostenloses Konto, Repo verbinden, Build-Befehl
 `npm run build`, Ordner `dist`, dann in `vite.config.ts` `base` auf `'/'` stellen).

@@ -6,8 +6,7 @@ Kalender-App „Gezeiten“. Der Nutzer ist Schüler, kein Entwickler: Deutsch, 
 ## Wichtig
 - **Öffentliches Repo** (`HoiKurama/mein-tag`, GitHub Pages). Nie persönliche Daten committen: keine echten
   Stundenpläne, Namen von Lehrkräften oder Mitschülern, Noten. Testdaten sind erfunden.
-- Echte Startdaten liegen außerhalb des Repos in `../../privat-lokal/mein-tag/` und werden über
-  „Backup einlesen“ in die App geladen.
+- Echte Daten trägt der Nutzer selbst in der App ein. Sie kommen nie ins Repo.
 - Pushen ist erlaubt (GitHub Pages ist so gewollt). Vor jedem Push `git diff --cached` auf persönliche Daten prüfen.
 - Node liegt in `~/.local/node/bin` und ist evtl. nicht im PATH: Befehle mit
   `export PATH="$HOME/.local/node/bin:$PATH";` beginnen.
